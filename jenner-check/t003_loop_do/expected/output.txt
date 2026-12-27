@@ -1,0 +1,278 @@
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     1
+
+                                                Obs    subjid    subjid2
+
+                                                  1      100       100
+                                                  2      101       101
+                                                  3      102       102
+                                                  4      103       103
+                                                  5      104       104
+                                                  6      105       105
+                                                  7      106       106
+                                                  8      107       107
+                                                  9      108       108
+                                                 10      109       109
+                                                 11      110       110
+                                                 12      111       111
+                                                 13      112       112
+                                                 14      113       113
+                                                 15      114       114
+                                                 16      115       115
+                                                 17      116       116
+                                                 18      117       117
+                                                 19      118       118
+                                                 20      119       119
+                                                 21      120       120
+                                                 22      121       121
+                                                 23      122       122
+                                                 24      123       123
+                                                 25      124       124
+                                                 26      125       125
+                                                 27      126       126
+                                                 28      127       127
+                                                 29      128       128
+                                                 30      129       129
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     2
+
+                                                       i    subjid
+
+                                                       1       1
+                                                       2       2
+                                                       3       3
+                                                       4       4
+                                                       5       5
+                                                       6       6
+                                                       7       7
+                                                       8       8
+                                                       9       9
+                                                      10      10
+                                                      11      11
+                                                      12      12
+                                                      13      13
+                                                      14      14
+                                                      15      15
+                                                      16      16
+                                                      17      17
+                                                      18      18
+                                                      19      19
+                                                      20      20
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     3
+
+                                                   subjid    subjid1
+
+                                                     100       100
+                                                      98        98
+                                                      96        96
+                                                      94        94
+                                                      92        92
+                                                      90        90
+                                                      88        88
+                                                      86        86
+                                                      84        84
+                                                      82        82
+                                                      80        80
+                                                      78        78
+                                                      76        76
+                                                      74        74
+                                                      72        72
+                                                      70        70
+                                                      68        68
+                                                      66        66
+                                                      64        64
+                                                      62        62
+                                                      60        60
+                                                      58        58
+                                                      56        56
+                                                      54        54
+                                                      52        52
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     4
+
+                                                         subjid
+
+                                                             2
+                                                             4
+                                                             6
+                                                             8
+                                                            10
+                                                            12
+                                                            14
+                                                            16
+                                                            18
+                                                            20
+                                                            22
+                                                            24
+                                                            26
+                                                            28
+                                                            30
+                                                            32
+                                                            34
+                                                            36
+                                                            38
+                                                            40
+                                                            42
+                                                            44
+                                                            46
+                                                            48
+                                                            50
+                                                            52
+                                                            54
+                                                            56
+                                                            58
+                                                            60
+                                                            62
+                                                            64
+                                                            66
+                                                            68
+                                                            70
+                                                            72
+                                                            74
+                                                            76
+                                                            78
+                                                            80
+                                                            82
+                                                            84
+                                                            86
+                                                            88
+                                                            90
+                                                            92
+                                                            94
+                                                            96
+                                                            98
+                                                           100
+                                                           102
+                                                           104
+                                                           106
+                                                           108
+                                                           110
+                                                           112
+                                                           114
+                                                           116
+                                                           118
+                                                           120
+                                                           122
+                                                           124
+                                                           126
+                                                           128
+                                                           130
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     5
+
+                                                       sno    pid
+
+                                                        1       1
+                                                        1       2
+                                                        1       3
+                                                        1       4
+                                                        1       5
+                                                        1       6
+                                                        1       7
+                                                        1       8
+                                                        1       9
+                                                        1      10
+                                                        2       1
+                                                        2       2
+                                                        2       3
+                                                        2       4
+                                                        2       5
+                                                        2       6
+                                                        2       7
+                                                        2       8
+                                                        2       9
+                                                        2      10
+                                                        3       1
+                                                        3       2
+                                                        3       3
+                                                        3       4
+                                                        3       5
+                                                        3       6
+                                                        3       7
+                                                        3       8
+                                                        3       9
+                                                        3      10
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     6
+
+                                                         custno
+
+                                                           100
+                                                           101
+                                                           102
+                                                           103
+                                                           104
+                                                           105
+                                                           106
+                                                           107
+                                                           108
+                                                           109
+                                                           110
+                                                           111
+                                                           112
+                                                           113
+                                                           114
+                                                           115
+                                                           116
+                                                           117
+                                                           118
+                                                           119
+                                                           120
+                                                           121
+                                                           122
+                                                           123
+                                                           124
+                                                           125
+                                                           126
+                                                           127
+                                                           128
+                                                           129
+                                                           130
+
+                                                   Listing of GRADES               05:31 Sunday, December 27, 2026     7
+
+                                                                        Final
+                   Gender    Quiz       AgeGrp        Age    Midterm     Exam       naidu       palce
+
+                     M        B-     Younger group     21       80        82     SAS Trainer     HYD
+                     M        B+     Younger group     35       87        85     SAS Trainer     HYD
+                     F               Older group       48        .        76     SAS program     USA
+                     F        A+     Older group       59       95        97     SAS program     USA
+                     M               Younger group     15       88        93     SAS Trainer     HYD
+                     F        A      Older group       67       97        91     SAS program     USA
+                     F        C-     Younger group     35       77        77     SAS Trainer     HYD
+                     M        C      Older group       49       59        81     SAS program     USA
+
+                                           Table of Squares and Square Roots       05:31 Sunday, December 27, 2026     8
+
+                                                  Obs     n    Square
+
+                                                    1     1        1
+                                                    2     2        4
+                                                    3     3        9
+                                                    4     4       16
+                                                    5     5       25
+                                                    6     6       36
+                                                    7     7       49
+                                                    8     8       64
+                                                    9     9       81
+                                                   10    10      100
+
+                                           Table of Squares and Square Roots       05:31 Sunday, December 27, 2026     9
+
+                                         Obs    pid    age    range      dose
+
+                                          1     100     23    low       col5mg
+                                          2     102     34    medium    col10m
+                                          3     103     45    high      col15m
+                                          4     104     35    medium    col10m
+                                          5     105     25    low       col5mg
+                                          6     106     45    high      col15m
+                                          7     107     50    high      col15m
+
+                                           Table of Squares and Square Roots       05:31 Sunday, December 27, 2026    10
+
+                                                       Obs    pid
+
+                                                        1     200
+

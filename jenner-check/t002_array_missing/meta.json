@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_array_missing",
+  "source_file": "array.sas",
+  "source_blob_sha": "e30cac029f189e5880d4220ecc290dee7ea053e6",
+  "source_commit": "7afcdbbcbfcdf10fc534c16bdc56e0cdd29c04d8",
+  "notes": "array exercises for replacing missing values; vitalsigns.txt read inline"
+}

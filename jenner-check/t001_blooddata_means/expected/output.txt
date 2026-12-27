@@ -1,0 +1,176 @@
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     1
+
+                                                        blood_    age_
+                                Obs    pid    gender     type     group     rbc    chole
+
+                                  1      1    Female      AB      Young    7710     7.40
+                                  2      2    Male        AB      Old      6560     4.70
+                                  3      3    Male        A       Young    5690     7.53
+                                  4      4    Male        B       Old      6680     6.85
+                                  5      5    Male        A       Young       .     7.72
+                                  6      6    Male        A       Old      6140     3.69
+                                  7      7    Female      A       Young    6550     4.78
+                                  8      8    Male        O       Old      5200     4.96
+                                  9      9    Male        O       Young       .     5.66
+                                 10     10    Female      O       Young    7710     5.55
+                                 11     11    Male        B       Young       .     5.62
+                                 12     12    Female      O       Young    7410     5.85
+                                 13     13    Male        O       Young    5780     4.37
+                                 14     14    Female      O       Old      5590     6.94
+                                 15     15    Female      A       Old      6520     6.03
+                                 16     16    Female      O       Young    7210     5.17
+                                 17     17    Male        A       Old         .     5.63
+                                 18     18    Male        O       Old      6410     6.02
+                                 19     19    Female      A       Old      6360     3.74
+                                 20     20    Male        A       Young    7580     5.13
+                                 21     21    Female      A       Old      7150     6.35
+                                 22     22    Female      A       Young    8710     5.12
+                                 23     23    Female      O       Young    7660     4.91
+                                 24     24    Female      B       Young    8280     6.14
+                                 25     25    Female      AB      Old      7480     4.70
+                                 26     26    Male        O       Young    8320     4.74
+                                 27     27    Female      A       Old      8020     5.03
+                                 28     28    Female      A       Old      7040     3.80
+                                 29     29    Female      A       Young    7890     7.54
+                                 30     30    Male        O       Young    7490     7.24
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     2
+
+                                                  The MEANS Procedure
+
+                     Variable     N            Mean         Std Dev         Minimum         Maximum
+                     ------------------------------------------------------------------------------
+                     pid         30      15.5000000       8.8034084       1.0000000      30.0000000
+                     rbc         26    7043.8461538     921.5902644    5200.0000000    8710.0000000
+                     chole       30       5.6303333       1.1636402       3.6900000       7.7200000
+                     ------------------------------------------------------------------------------
+
+                                          Selected Statistics Using PROC MEANS     05:31 Sunday, December 27, 2026     3
+
+                                                  The MEANS Procedure
+
+                              N
+         Variable     N    Miss            Mean          Median         Minimum         Maximum        Variance
+         ------------------------------------------------------------------------------------------------------
+         rbc         26       4          7043.8          7180.0          5200.0          8710.0        849328.6
+         chole       30       0             5.6             5.6             3.7             7.7             1.4
+         ------------------------------------------------------------------------------------------------------
+
+                                                    CLASS Statement                05:31 Sunday, December 27, 2026     4
+
+                                                  The MEANS Procedure
+
+                     N                         N
+       gender      Obs    Variable     N    Miss            Mean          Median         Minimum         Maximum
+       ---------------------------------------------------------------------------------------------------------
+       Female       16    rbc         16       0         7330.63         7445.00         5590.00         8710.00
+                          chole       16       0            5.57            5.36            3.74            7.54
+
+       Male         14    rbc         10       4         6585.00         6485.00         5200.00         8320.00
+                          chole       14       0            5.70            5.63            3.69            7.72
+       ---------------------------------------------------------------------------------------------------------
+
+                                                    CLASS Statement                05:31 Sunday, December 27, 2026     5
+
+                                                  The MEANS Procedure
+
+                     Variable     N            Mean         Std Dev         Minimum         Maximum
+                     ------------------------------------------------------------------------------
+                     rbc         26    7043.8461538     921.5902644    5200.0000000    8710.0000000
+                     chole       30       5.6303333       1.1636402       3.6900000       7.7200000
+                     ------------------------------------------------------------------------------
+
+                                                        SUMMARY                    05:31 Sunday, December 27, 2026     6
+
+                                         _TYPE_    _FREQ_        RBC      chole
+
+                                            0        30      7043.85    5.63033
+
+                                                        SUMMARY                    05:31 Sunday, December 27, 2026     7
+
+                                                             N_     Miss_    Miss_    Med_     Med_
+                     Obs      M_RBC    M_chole    N_RBC    chole     RBC     chole     RBC    chole
+
+                      1     7043.85    5.63033      26       30       4        0      7180    5.585
+
+                                                        SUMMARY                    05:31 Sunday, December 27, 2026     8
+
+                                                chole_    rbc_    chole_     rbc_    chole_     rbc_     chole_
+        Obs    _TYPE_    _FREQ_    rbc_Mean       Mean      N        N      NMiss     NMiss    Median    Median
+
+         1        0        30       7043.85    5.63033     26       30        4         0       7180      5.585
+
+                                                        SUMMARY                    05:31 Sunday, December 27, 2026     9
+
+                                                  The MEANS Procedure
+
+                                N
+     gender      age_group    Obs    Variable     N            Mean         Std Dev         Minimum         Maximum
+     --------------------------------------------------------------------------------------------------------------
+     Female      Old            7    rbc          7    6880.0000000     798.1436796    5590.0000000    8020.0000000
+                                     chole        7       5.2271429       1.2519547       3.7400000       6.9400000
+
+                 Young          9    rbc          9    7681.1111111     616.2273210    6550.0000000    8710.0000000
+                                     chole        9       5.8288889       1.0278916       4.7800000       7.5400000
+
+     Male        Old            6    rbc          5    6198.0000000     593.2284552    5200.0000000    6680.0000000
+                                     chole        6       5.3083333       1.1042720       3.6900000       6.8500000
+
+                 Young          8    rbc          5    6972.0000000    1174.6786795    5690.0000000    8320.0000000
+                                     chole        8       6.0012500       1.3146584       4.3700000       7.7200000
+     --------------------------------------------------------------------------------------------------------------
+
+                                                        SUMMARY                    05:31 Sunday, December 27, 2026    10
+
+                                   age_                                      chole_    rbc_    chole_
+                  Obs    gender    group    _TYPE_    _FREQ_    rbc_Mean       Mean      N        N
+
+                   1                           0        30       7043.85    5.63033     26       30
+                   2               Old         1        13       6595.83    5.26462     12       13
+                   3               Young       1        17       7427.86    5.91000     14       17
+                   4     Female                2        16       7330.63    5.56563     16       16
+                   5     Male                  2        14       6585.00    5.70429     10       14
+                   6     Female    Old         3         7       6880.00    5.22714      7        7
+                   7     Female    Young       3         9       7681.11    5.82889      9        9
+                   8     Male      Old         3         6       6198.00    5.30833      5        6
+                   9     Male      Young       3         8       6972.00    6.00125      5        8
+
+                                                        SUMMARY                    05:31 Sunday, December 27, 2026    11
+
+                                                  The MEANS Procedure
+
+                                N
+     gender      age_group    Obs    Variable     N            Mean         Std Dev         Minimum         Maximum
+     --------------------------------------------------------------------------------------------------------------
+     Female      Old            7    pid          7      21.2857143       5.6188458      14.0000000      28.0000000
+                                     rbc          7    6880.0000000     798.1436796    5590.0000000    8020.0000000
+                                     chole        7       5.2271429       1.2519547       3.7400000       6.9400000
+
+                 Young          9    pid          9      16.0000000       9.1923882       1.0000000      29.0000000
+                                     rbc          9    7681.1111111     616.2273210    6550.0000000    8710.0000000
+                                     chole        9       5.8288889       1.0278916       4.7800000       7.5400000
+
+     Male        Old            6    pid          6       9.1666667       6.7651066       2.0000000      18.0000000
+                                     rbc          5    6198.0000000     593.2284552    5200.0000000    6680.0000000
+                                     chole        6       5.3083333       1.1042720       3.6900000       6.8500000
+
+                 Young          8    pid          8      14.6250000       9.7824551       3.0000000      30.0000000
+                                     rbc          5    6972.0000000    1174.6786795    5690.0000000    8320.0000000
+                                     chole        8       6.0012500       1.3146584       4.3700000       7.7200000
+     --------------------------------------------------------------------------------------------------------------
+
+                                                        SUMMARY                    05:31 Sunday, December 27, 2026    12
+
+                                   age_                                      chole_             Chole_
+                  Obs    gender    group    _TYPE_    _FREQ_    RBC_Mean       Mean    RBC_N    Median
+
+                   1                           0        30       7043.85    5.63033      26      5.585
+                   2               Old         1        13       6595.83    5.26462      12      5.030
+                   3               Young       1        17       7427.86    5.91000      14      5.620
+                   4     Female                2        16       7330.63    5.56563      16      5.360
+                   5     Male                  2        14       6585.00    5.70429      10      5.625
+                   6     Female    Old         3         7       6880.00    5.22714       7      5.030
+                   7     Female    Young       3         9       7681.11    5.82889       9      5.550
+                   8     Male      Old         3         6       6198.00    5.30833       5      5.295
+                   9     Male      Young       3         8       6972.00    6.00125       5      5.640
+

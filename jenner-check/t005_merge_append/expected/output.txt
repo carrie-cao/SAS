@@ -1,0 +1,111 @@
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     1
+
+                                               Obs    pid    dose    area
+
+                                                1     100    15mg    hyd
+                                                2     101    15mg    hyd
+                                                3     102    20mg    hyd
+                                                4     103    10mg    hyd
+                                                5     104    5mg
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     2
+
+                                                   Obs    pid    dose
+
+                                                    1     100      .
+                                                    2     101     0.8
+                                                    3     102     1.5
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     3
+
+                                        Obs    pid    dose    range     newdose
+
+                                         1     200     0.5    low         1.0
+                                         2     201     0.7    medium      1.2
+                                         3     205     1.0    high        1.5
+                                         4     202     0.5    low         1.0
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     4
+
+                                              Obs    pid    dose    range
+
+                                               1     200     1.5    low
+                                               2     201     1.7    medium
+                                               3     205     2.0    high
+                                               4     202     1.5    low
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     5
+
+                                              Obs    pid    dose    range
+
+                                               1     200     2.0    low
+                                               2     201     0.7    medium
+                                               3     202     0.5    low
+                                               4     205     1.0    high
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     6
+
+                           Obs    famid    name     inc     faminc96    faminc97    faminc98
+
+                            1       1      Bill    30000      40000       40500       41000
+                            2       2      Art     22000      45000       45400       45800
+                            3       3      Paul    25000      75000       76000       77000
+                            4       4                  .      45000       45400       45800
+                            5       5      Paul    25000          .           .           .
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     7
+
+                                  Obs    famid    kidname    birth    age    wt    sex
+
+                                    1      1       Beth        1       9     60     f
+                                    2      1       Bob         2       6     40     m
+                                    3      1       Barb        3       3     20     f
+                                    4      2       Andy        1       8     80     m
+                                    5      2       Al          2       6     50     m
+                                    6      2       Ann         3       2     20     f
+                                    7      3       Pete        1       6     60     m
+                                    8      3       Pam         2       4     40     f
+                                    9      3       Phil        3       2     20     m
+                                   10      5       pet         5       3     20     M
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     8
+
+                         Obs    famid    name     inc     kidname    birth    age    wt    sex
+
+                           1      1      Bill    30000     Beth        1       9     60     f
+                           2      1      Bill    30000     Bob         2       6     40     m
+                           3      1      Bill    30000     Barb        3       3     20     f
+                           4      2      Art     22000     Andy        1       8     80     m
+                           5      2      Art     22000     Al          2       6     50     m
+                           6      2      Art     22000     Ann         3       2     20     f
+                           7      3      Paul    25000     Pete        1       6     60     m
+                           8      3      Paul    25000     Pam         2       4     40     f
+                           9      3      Paul    25000     Phil        3       2     20     m
+                          10      4      jack    25000                 .       .      .
+                          11      5                  .     pet         5       3     20     M
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     9
+
+                                     Obs    ptnum         date    event
+
+                                      1      001     16NOV2009    Nausea
+                                      2      002     16NOV2009    Heartburn
+                                      3      002     16NOV2009    Acid Indigestion
+                                      4      002     18NOV2009    Nausea
+                                      5      003     17NOV2009    Fever
+                                      6      003     18NOV2009    Fever
+                                      7      005     17NOV2009    Fever
+
+                                            Merge using the MERGE statement        05:31 Sunday, December 27, 2026    10
+
+                          Obs    ptnum         date    event               medication
+
+                           1      001     16NOV2009    Nausea              Dopamine
+                           2      002     16NOV2009    Heartburn           Antacid
+                           3      002     16NOV2009    Acid Indigestion    Sodium bicarbonate
+                           4      002     18NOV2009    Nausea              Dopamine
+                           5      003     18NOV2009    Fever               Asprin
+                           6      003     18NOV2009    Fever               Asprin
+                           7      004     19NOV2009                        Asprin
+                           8      005     17NOV2009    Fever               Asprin
+

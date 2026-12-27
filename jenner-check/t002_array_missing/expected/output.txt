@@ -1,0 +1,181 @@
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     1
+
+                           Obs    subjid    sbp1    sbp2    sbp3    sbp4    sbp5    sbp6    i
+
+                            1      P101      230     340     210     220     210     240    7
+                            2      P102      310       0     200       0     230     250    7
+                            3      P103        0     210     210     220       0     210    7
+                            4      P104      220     250       0     210     200       0    7
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     2
+
+                             Obs    subjid    sbp1    sbp2    sbp3    sbp4    sbp5    sbp6
+
+                              1      P101      230     340     210     220     210     240
+                              2      P102      310       0     200       0     230     250
+                              3      P103        0     210     210     220       0     210
+                              4      P104      220     250       0     210     200       0
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     3
+
+                           Obs    subjid     sbp1     sbp2    sbp3     sbp4     sbp5    sbp6
+
+                            1      P101     230.0    340.0     210    220.0    210.0     240
+                            2      P102     310.0    247.5     200    247.5    230.0     250
+                            3      P103     212.5    210.0     210    220.0    212.5     210
+                            4      P104     220.0    250.0     220    210.0    200.0     220
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     4
+
+                           Obs    subjid     sbp1     sbp2    sbp3     sbp4     sbp5    sbp6
+
+                            1      P101     230.0    340.0     210    220.0    210.0     240
+                            2      P102     310.0    247.5     200    247.5    230.0     250
+                            3      P103     212.5    210.0     210    220.0    212.5     210
+                            4      P104     220.0    250.0     220    210.0    200.0     220
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     5
+
+                               Obs    pid     visit1      visit2      visit3      visit4
+
+                                1     101    Asp-05mg                Msp-10mg
+                                2     102                Asp-10mg                Msp-10mg
+                                3     103    Asp-15mg                Msp-15mg
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     6
+
+                               Obs    pid     visit1      visit2      visit3      visit4
+
+                                1     101    Asp-05mg    placebo     Msp-10mg    placebo
+                                2     102    placebo     Asp-10mg    placebo     Msp-10mg
+                                3     103    Asp-15mg    placebo     Msp-15mg    placebo
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     7
+
+                                        Obs    Pid    Visit    HR    DBP    SBP
+
+                                         1     101      1      72     80    123
+                                         2     101      2      72     80    123
+                                         3     101      3      72     81    123
+                                         4     102      1      70     82    122
+                                         5     102      2       .     82    122
+                                         6     102      3      70     82    120
+                                         7     103      1      72      .    123
+                                         8     103      2      72      .      .
+                                         9     103      3      72      .      .
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     8
+
+                                        Obs    Pid    Visit    HR    DBP    SBP
+
+                                         1     101      1      72     80    123
+                                         2     101      2      72     80    123
+                                         3     101      3      72     81    123
+                                         4     102      1      70     82    122
+                                         5     102      2      72     82    122
+                                         6     102      3      70     82    120
+                                         7     103      1      72     80    123
+                                         8     103      2      72     80    120
+                                         9     103      3      72     80    120
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026     9
+
+                                         Obs    Pid    Visit    Test    Unitss
+
+                                           1    101      1      HR         72
+                                           2    101      1      DBP        80
+                                           3    101      1      SBP       123
+                                           4    101      2      HR         72
+                                           5    101      2      DBP        80
+                                           6    101      2      SBP       123
+                                           7    101      3      HR         72
+                                           8    101      3      DBP        81
+                                           9    101      3      SBP       123
+                                          10    102      1      HR         70
+                                          11    102      1      DBP        82
+                                          12    102      1      SBP       122
+                                          13    102      2      HR         72
+                                          14    102      2      DBP        82
+                                          15    102      2      SBP       122
+                                          16    102      3      HR         70
+                                          17    102      3      DBP        82
+                                          18    102      3      SBP       120
+                                          19    103      1      HR         72
+                                          20    103      1      DBP        80
+                                          21    103      1      SBP       123
+                                          22    103      2      HR         72
+                                          23    103      2      DBP        80
+                                          24    103      2      SBP       120
+                                          25    103      3      HR         72
+                                          26    103      3      DBP        80
+                                          27    103      3      SBP       120
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026    10
+
+                                 Obs    Pcode     M1     M2     M3     M4     M5     M6
+
+                                  1     P101     340    430      .    210    120      .
+                                  2     P102     140    230      .    230    120    220
+                                  3     P103     240      .    220    240      .    210
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026    11
+
+                                 Obs    Pcode     M1     M2     M3     M4     M5     M6
+
+                                  1     P101     340    430    430    210    120    120
+                                  2     P102     140    230    230    230    120    220
+                                  3     P103     240    240    220    240    240    210
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026    12
+
+                                             Obs    Pcode    Month    sale
+
+                                               1    P101      M1       340
+                                               2    P101      M2       430
+                                               3    P101      M3       430
+                                               4    P101      M4       210
+                                               5    P101      M5       120
+                                               6    P101      M6       120
+                                               7    P102      M1       140
+                                               8    P102      M2       230
+                                               9    P102      M3       230
+                                              10    P102      M4       230
+                                              11    P102      M5       120
+                                              12    P102      M6       220
+                                              13    P103      M1       240
+                                              14    P103      M2       240
+                                              15    P103      M3       220
+                                              16    P103      M4       240
+                                              17    P103      M5       240
+                                              18    P103      M6       210
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026    13
+
+                                     Obs    usubjid     lbtestcd    avisitn    aval
+
+                                       1    101-1001      RBC          0        100
+                                       2    101-1001      RBC          1        200
+                                       3    101-1001      RBC          2        300
+                                       4    101-1001      RBC          3          .
+                                       5    101-1001      RBC          4        400
+                                       6    101-1001      WBC          0         10
+                                       7    101-1001      WBC          1         20
+                                       8    101-1001      WBC          2         30
+                                       9    101-1001      WBC          3          .
+                                      10    101-1001      WBC          4          .
+
+                                                   The Jenner System               05:31 Sunday, December 27, 2026    14
+
+                     Obs    dtype    retaval    usubjid     lbtestcd    avisitn    aval    avallocf
+
+                       1               100      101-1001      RBC          0        100       100
+                       2               200      101-1001      RBC          1        200       200
+                       3               300      101-1001      RBC          2        300       300
+                       4    LOCF       300      101-1001      RBC          3          .       300
+                       5               400      101-1001      RBC          4        400       400
+                       6                10      101-1001      WBC          0         10        10
+                       7                20      101-1001      WBC          1         20        20
+                       8                30      101-1001      WBC          2         30        30
+                       9    LOCF        30      101-1001      WBC          3          .        30
+                      10    LOCF        30      101-1001      WBC          4          .        30
+

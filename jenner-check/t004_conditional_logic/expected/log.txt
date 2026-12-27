@@ -1,0 +1,384 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3
+4          /*Conditional statement*/
+5
+6          data medi;
+7          input pid name$ age center$;
+8          cards;
+14         ;
+
+NOTE: The data set WORK.MEDI has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15         proc print data =medi;
+16         run;
+
+NOTE: There were 5 observations read from the data set WORK.MEDI.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18         *it is permanent to write WHERE statement in data set block*;
+19         data mednew;
+20         set medi(where=( CENTER = 'Appolo'));
+21         run;
+
+NOTE: There were 1 observations read from the data set WORK.MEDI.
+      WHERE CENTER='Appolo';
+NOTE: The data set WORK.MEDNEW has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+22         proc print data=MEDnew;
+23         run;
+
+NOTE: There were 1 observations read from the data set WORK.MEDNEW.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24         proc print data =medi;
+25         WHERE CENTER='care';
+26         run;
+
+NOTE: There were 2 observations read from the data set WORK.MEDI.
+      WHERE CENTER='care';
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28
+29         proc print data=medi;
+30         where center in ('nims','care');
+31         run;
+
+NOTE: There were 3 observations read from the data set WORK.MEDI.
+      WHERE center in ('nims', 'care');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32
+33         proc print data=medi;
+34         where center not in ('nims','care');
+35         run;
+
+NOTE: There were 2 observations read from the data set WORK.MEDI.
+      WHERE center not in ('nims', 'care');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37         /* Arithmetic operators-  + - * / **   */
+38
+39         /*Conditional operators- symbol     memonics
+40
+41                                     >         gt
+42                                     <         lt
+43                                     >=        ge
+44                                     <=        le
+45                                      =        eq
+46                                     ~=,n=     ne
+47
+48         */
+49
+50
+51         /*Logical operators-    symbol     nemonics
+52
+53                                    &         and
+54                                    \         or
+55                                              in
+56                                              like
+57                                               is
+58                                              between
+59
+60         */
+61
+62         data medidata;
+63         input pid name$ age center$ sub;
+64         cards;
+72         ;
+73
+
+NOTE: The data set WORK.MEDIDATA has 7 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74         proc print data=medidata;
+75         where age>25 and age<30;
+76         run;
+
+NOTE: There were 1 observations read from the data set WORK.MEDIDATA.
+      WHERE (age>25 and age<30);
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77
+78         proc print data =medidata;
+79         where center= 'care' or  age >50 ;
+80         run;
+
+NOTE: There were 3 observations read from the data set WORK.MEDIDATA.
+      WHERE (center='care') or (age>50);
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81
+82         proc print data =medidata;
+83         where age <50 or center='care';
+84         run;
+
+NOTE: There were 7 observations read from the data set WORK.MEDIDATA.
+      WHERE (age<50) or (center='care');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85         proc print data=medidata;
+86         where center in ('care','nims');
+87         run;
+
+NOTE: There were 4 observations read from the data set WORK.MEDIDATA.
+      WHERE center in ('care', 'nims');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88         proc print data=medidata;
+89         where center not in ('care','nims');
+90         run;
+
+NOTE: There were 3 observations read from the data set WORK.MEDIDATA.
+      WHERE center not in ('care', 'nims');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+91
+92         proc print data =medidata;
+93         where (center='nims' or center='care') and age <= 26;
+94         run;
+
+NOTE: There were 2 observations read from the data set WORK.MEDIDATA.
+      WHERE center in ('nims', 'care') and (age<=26);
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95
+96
+97         proc print data =medidata;
+98         where (center='care' and age >26 ) or (center= 'nims' and age >=25);
+99         run;
+
+NOTE: There were 2 observations read from the data set WORK.MEDIDATA.
+      WHERE ((center='care') and (age>26)) or ((center='nims') and (age>=25));
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101
+102
+103        proc print data=medidata;
+104        where name like '%m%';
+105        run;
+
+NOTE: There were 4 observations read from the data set WORK.MEDIDATA.
+      WHERE name like '%m%';
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106
+107
+108        proc print data=medidata;
+109        where name like '__m%';
+110        run;
+
+NOTE: There were 2 observations read from the data set WORK.MEDIDATA.
+      WHERE name like '__m%';
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        proc print data=medidata;
+113        where name like 'm%';
+114        run;
+
+NOTE: There were 2 observations read from the data set WORK.MEDIDATA.
+      WHERE name like 'm%';
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115
+116        proc print data=medidata;
+117        where name like "";
+118        run;
+NOTE: No observations were selected from data set WORK.MEDIDATA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+119
+120        proc print data=medidata;
+121        where name is null;
+122        run;
+
+NOTE: There were 1 observations read from the data set WORK.MEDIDATA.
+      WHERE name is null;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+123        proc print data=medidata;
+124        where name is missing;
+125        run;
+
+NOTE: There were 1 observations read from the data set WORK.MEDIDATA.
+      WHERE name is null;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+126
+127        proc print data=medidata;
+128        where age=. ;
+129        run;
+
+NOTE: There were 1 observations read from the data set WORK.MEDIDATA.
+      WHERE age=.;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+130
+131        proc print data=medidata;
+132        where age ~=. and name ~="" ;
+133        run;
+
+NOTE: There were 5 observations read from the data set WORK.MEDIDATA.
+      WHERE (age not = .) and (name not = ' ');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+134        proc print data=medidata;
+135        where age is null  or name is null;
+136
+137        run;
+
+NOTE: There were 2 observations read from the data set WORK.MEDIDATA.
+      WHERE age is null or name is null;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+138
+139        data medi;
+140        input pid age jdate ;
+141        informat jdate ddmmyy10.;
+142        cards;
+151        ;
+152        run;
+
+NOTE: The data set WORK.MEDI has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+153
+154        proc print data=medi;
+155        where jdate  lt  '01jan1960'd;
+156        format jdate ddmmyy10.;
+157        run;
+
+NOTE: There were 3 observations read from the data set WORK.MEDI.
+      WHERE jdate<'01JAN1960'D;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+158
+159        /*Double trailing method*/
+160
+161        data labs;
+162        input pid week dose @@ ;
+163        cards;
+168        ;
+169        run;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.LABS has 10 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+170        proc print data =labs;run;
+
+NOTE: There were 10 observations read from the data set WORK.LABS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+171        /*single trailing Method */
+172
+173        DATA grades;
+174            input ID @;
+175            input score @;
+176        	output;
+177        	input score @;
+178        	output;
+179        	input score @;
+180        	output;
+181            DATALINES;
+186          ;
+187        RUN;
+
+NOTE: The data set WORK.GRADES has 12 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

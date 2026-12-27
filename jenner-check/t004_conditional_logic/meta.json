@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_conditional_logic",
+  "source_file": "conditional statements.sas",
+  "source_blob_sha": "7230dc54c75ffcb3811f054be2ba937b74d5703b",
+  "source_commit": "7afcdbbcbfcdf10fc534c16bdc56e0cdd29c04d8",
+  "notes": "conditional statements, lines 1-185 (the rawdata.txt import further down is not included)"
+}
