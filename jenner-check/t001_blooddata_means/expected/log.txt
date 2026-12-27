@@ -1,0 +1,210 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname mylib ".";
+NOTE: Libref MYLIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a88dabeae3b84ac1bdfdc55df2d77023
+3          libname my ".";
+NOTE: Libref MY refers to the same physical library as MYLIB.
+NOTE: Libref MY was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a88dabeae3b84ac1bdfdc55df2d77023
+4
+5          /*read data */
+6          data mylib.blood;
+7          infile datalines;
+8          input pid gender$ blood_type$ age_group$ rbc chole;
+9          datalines;
+40         ;
+41         run;
+
+NOTE: The data set MYLIB.BLOOD has 30 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42         proc print data=mylib.blood;
+43         run;
+
+NOTE: There were 30 observations read from the data set MYLIB.BLOOD.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44         proc means data=mylib.blood;
+45         run;
+NOTE: There were 30 observations read from the data set MYLIB.BLOOD.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         /*
+48         PROC MEANS Option            Statistic Produced
+49         N                            Number of non-missing values
+50         NMISS                        Number of missing values
+51         MEAN                         Mean or Average
+52         SUM                          Sum of the values
+53         MIN                          Minimum (non-missing) value
+54         MAX                          Maximum value
+55         MEDIAN                       Median value
+56         STD                          Standard deviation
+57         VAR                          Variance
+58
+59         */
+60
+61         /*Adding a VAR*/
+62         title "Selected Statistics Using PROC MEANS";
+63         proc means data=mylib.blood n nmiss mean median
+64         min max maxdec=1 var;
+65         var  RBC chole;
+66         run;
+NOTE: There were 30 observations read from the data set MYLIB.BLOOD.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67         title "CLASS Statement";
+68         proc means data=mylib.blood n nmiss mean median
+69         min max maxdec=2;
+70         class Gender;
+71         var RBC chole;
+72         run;
+NOTE: There were 30 observations read from the data set MYLIB.BLOOD.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73
+74
+75         /*summary data*/
+76         proc means data=mylib.blood ;
+77         var RBC chole;
+78         output out = my_summary
+79         mean = RBC chole;
+80         run;
+NOTE: There were 30 observations read from the data set MYLIB.BLOOD.
+NOTE: The data set WORK.MY_SUMMARY has 1 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81         title "SUMMARY";
+82         proc print data=my_summary noobs;
+83         run;
+
+NOTE: There were 1 observations read from the data set WORK.MY_SUMMARY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84         /*Output more*/
+85         proc means data=mylib.blood noprint;
+86         var RBC chole;
+87         output out = many_stats(drop=_type_ _freq_)
+88         mean = M_RBC M_chole
+89         n = N_RBC N_chole
+90         nmiss = Miss_RBC Miss_chole
+91         median = Med_RBC Med_chole;
+92         run;
+NOTE: There were 30 observations read from the data set MYLIB.BLOOD.
+NOTE: The data set WORK.MANY_STATS has 1 observations and 8 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+93         proc print data= many_stats;
+94         run;
+
+NOTE: There were 1 observations read from the data set WORK.MANY_STATS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95
+96         /*AUTONAME*/
+97         proc means data=my.blood noprint;
+98         var RBC chole;
+99         output out = many_stats
+100        mean =
+101        n =
+102        nmiss =
+103        median = / autoname;
+104        run;
+NOTE: There were 30 observations read from the data set MY.BLOOD.
+NOTE: The data set WORK.MANY_STATS has 1 observations and 10 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105        proc print data= many_stats;
+106        run;
+
+NOTE: There were 1 observations read from the data set WORK.MANY_STATS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+107        /*two CLASS variables */
+108        proc means data=mylib.blood ;
+109        class Gender Age_Group;
+110        var RBC chole;
+111        output out = summary
+112        mean =
+113        n = / autoname;
+114        run;
+NOTE: There were 30 observations read from the data set MYLIB.BLOOD.
+NOTE: The data set WORK.SUMMARY has 9 observations and 8 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115        proc print data= summary ;
+116        run;
+
+NOTE: There were 9 observations read from the data set WORK.SUMMARY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117
+118        /*different statistics for each variable*/
+119        proc means data=mylib.blood  ;
+120        class Gender Age_Group;
+121        output out = summary2
+122        mean(RBC chole) =
+123        n(RBC ) =
+124        median(Chole) = / autoname
+125         ;
+126        run;
+NOTE: There were 30 observations read from the data set MYLIB.BLOOD.
+NOTE: The data set WORK.SUMMARY2 has 9 observations and 8 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+127        proc print data= summary2 ;
+128        run;
+
+NOTE: There were 9 observations read from the data set WORK.SUMMARY2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129
+130

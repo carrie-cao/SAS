@@ -1,0 +1,315 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /*loop  */
+4
+5          data subject1;
+6          subjid=100;
+7          do while (subjid<130);  /*can use do until (subjid>130);*/
+8          subjid2=subjid;  output;
+9          subjid=subjid+1;
+10         end;
+11         run;
+
+NOTE: The data set WORK.SUBJECT1 has 30 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+12         proc print data=subject1 ;
+13         run;
+
+NOTE: There were 30 observations read from the data set WORK.SUBJECT1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         /*Using two variables*/
+16
+17         data subjects ;
+18         i= 1;
+19         do while (i <= 20);
+20         subjid = i;    output;
+21         i = i+1;
+22         end;
+23         run;
+
+NOTE: The data set WORK.SUBJECTS has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24         proc print data=subjects noobs;
+25         run;
+
+NOTE: There were 20 observations read from the data set WORK.SUBJECTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         /* generate custno */
+28
+29         data subject2;
+30         subjid=100;
+31         do while (subjid>50);
+32         subjid1=subjid;output;
+33         subjid = subjid-2;
+34         end;
+35         run;
+
+NOTE: The data set WORK.SUBJECT2 has 25 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36         proc print data=subject2 noobs;
+37         run;
+
+NOTE: There were 25 observations read from the data set WORK.SUBJECT2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39         /*do */
+40
+41         data subject2;
+42         do subjid = 2 to 130 by 2;
+43         subjid = subjid; output;
+44         end;
+45         run;
+
+NOTE: The data set WORK.SUBJECT2 has 65 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46         proc print data = subject2 noobs;
+47         run;
+
+NOTE: There were 65 observations read from the data set WORK.SUBJECT2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48
+49
+50
+51         /*Nested
+52         Sno	Pid
+53         1	1
+54         1	2
+55         1	3
+56         1	4
+57         1	5
+58         2	1
+59         2	2
+60         2	3
+61         2	4
+62         2	5
+63         3	1
+64         3	2
+65         3	3
+66         3	4
+67         3	5 */
+68
+69         data dm;
+70         sno=1;
+71         do while (sno<=3);
+72          pid = 1;
+73           do while (pid<=10);
+74            sno = sno;
+75            pid = pid; output;
+76            pid = pid+1;
+77           end;
+78         sno = sno+1;
+79         end;
+80         run;
+
+NOTE: The data set WORK.DM has 30 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81
+82         proc print data=dm noobs;
+83         run;
+
+NOTE: There were 30 observations read from the data set WORK.DM.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84         /*do loop */
+85
+86         data cust_house;
+87         do custno = 100 to 130 by 1;
+88         custno = custno; output;
+89         end;
+90         run;
+
+NOTE: The data set WORK.CUST_HOUSE has 31 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+91
+92         proc print data = cust_house noobs;
+93         run;
+
+NOTE: There were 31 observations read from the data set WORK.CUST_HOUSE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94
+95         /*GRADES data*/
+96
+97         data grades;
+98         length Gender $ 1. Quiz $ 2. AgeGrp $ 13.;
+99         infile datalines;
+100        input Age Gender Midterm Quiz FinalExam;
+101        if missing(Age) then delete;
+102        if Age le 39 then do;
+103        Agegrp = 'Younger group';
+104        naidu="SAS Trainer";
+105        palce="HYD";
+106
+107        end;
+108        else if Age gt 39 then do;
+109        Agegrp = 'Older group';
+110        naidu="SAS programmer";
+111        palce="USA";
+112        end;
+113        datalines;
+124        ;
+125        run;
+
+NOTE: The data set WORK.GRADES has 8 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+126        title "Listing of GRADES";
+127        proc print data=grades noobs;
+128        run;
+
+NOTE: There were 8 observations read from the data set WORK.GRADES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129
+130
+131        data table;
+132        do n = 1 to 10;
+133        Square = n*n;
+134        output;
+135        end;
+136        run;
+
+NOTE: The data set WORK.TABLE has 10 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+137        title "Table of Squares and Square Roots";
+138        proc print data=table ;
+139        run;
+
+NOTE: There were 10 observations read from the data set WORK.TABLE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+140
+141        /*DO process*/
+142        data medi;
+143        input pid age ;
+144        cards;
+152        ;
+153        run;
+
+NOTE: The data set WORK.MEDI has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+154
+155        data med;
+156        set medi;
+157        length range$ 6.;
+158        if age <=25 then do;
+159        dose='col5mg';
+160        range='low';
+161        end;
+162        else if age >25 and age <=40 then do;
+163        dose='col10mg';
+164        range='medium';
+165        end;
+166        else do;
+167        dose='col15mg';
+168        range='high';
+169        end;
+170        run;
+
+NOTE: There were 7 observations read from the data set WORK.MEDI.
+NOTE: The data set WORK.MED has 7 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+171        proc print data=med;
+172        run;
+
+NOTE: There were 7 observations read from the data set WORK.MED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+173        /*DO UNTIL */
+174
+175        data info(drop=i);
+176        i=200;
+177        do until(i<300);
+178        pid=i;output;
+179        i=i+2;
+180        end;
+181        run;
+
+NOTE: The data set WORK.INFO has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+182        proc print data=info;
+183        run;
+
+NOTE: There were 1 observations read from the data set WORK.INFO.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

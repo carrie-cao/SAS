@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_merge_append",
+  "source_file": "data management&merge.sas",
+  "source_blob_sha": "6c4f78184d70a05774af701b4dd1195c4b5d595f",
+  "source_commit": "7afcdbbcbfcdf10fc534c16bdc56e0cdd29c04d8",
+  "notes": "append/merge/sort exercises, lines 70-359 (the final merge referencing a dataset that is never created is left out)"
+}

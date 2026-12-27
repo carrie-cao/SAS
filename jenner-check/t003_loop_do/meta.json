@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_loop_do",
+  "source_file": "loop.sas",
+  "source_blob_sha": "f7996b81784b71ecc9e66726af2addd6899ac36a",
+  "source_commit": "7afcdbbcbfcdf10fc534c16bdc56e0cdd29c04d8",
+  "notes": "DO loops and IF/THEN/ELSE; grades.txt read inline"
+}

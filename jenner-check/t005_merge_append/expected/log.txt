@@ -1,0 +1,546 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          run;
+4
+5          /*Alternative method*/
+6
+7          data visit1;
+8          input pid  dose$;
+9          cards;
+13         ;
+14         run;
+
+NOTE: The data set WORK.VISIT1 has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16
+17         data visit2;
+18         input pid dose$ area$;
+19         cards;
+24         ;
+25         run;
+
+NOTE: The data set WORK.VISIT2 has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26          proc sort data =visit1;
+27          by pid;
+28          run;
+NOTE: There were 3 observations read from the data set WORK.VISIT1.
+NOTE: The data set WORK.VISIT1 has 3 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29          proc sort data=visit2;
+30          by pid;
+31          run;
+NOTE: There were 4 observations read from the data set WORK.VISIT2.
+NOTE: The data set WORK.VISIT2 has 4 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32
+33
+34
+35          data visits;
+36          update visit1 visit2 ;
+37          by pid;
+38          run;
+
+NOTE: There were 3 observations read from the data set WORK.VISIT1.
+NOTE: There were 4 observations read from the data set WORK.VISIT2.
+NOTE: The data set WORK.VISITS has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+39          proc print data=visits;
+40          run;
+
+NOTE: There were 5 observations read from the data set WORK.VISITS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         /* missing values */
+43         data clinic1;
+44         input pid dose;
+45         cards;
+48         ;
+49         run;
+
+NOTE: The data set WORK.CLINIC1 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         data clinic2;
+52         input pid dose;
+53         cards;
+57         ;
+58         run;
+
+NOTE: The data set WORK.CLINIC2 has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59          proc sort data =clinic1;
+60          by pid;
+61          run;
+NOTE: There were 2 observations read from the data set WORK.CLINIC1.
+NOTE: The data set WORK.CLINIC1 has 2 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62          proc sort data=clinic2;
+63          by pid;
+64          run;
+NOTE: There were 3 observations read from the data set WORK.CLINIC2.
+NOTE: The data set WORK.CLINIC2 has 3 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66          data clinic;
+67          update clinic1 clinic2	updatemode=nomissingcheck
+68          ;
+69          by pid;
+70          run;
+
+NOTE: There were 2 observations read from the data set WORK.CLINIC1.
+NOTE: There were 3 observations read from the data set WORK.CLINIC2.
+NOTE: The data set WORK.CLINIC has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+71          proc print data=clinic;
+72          run;
+
+NOTE: There were 3 observations read from the data set WORK.CLINIC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73
+74         /* update dataset*/
+75
+76          data clinical;
+77          input pid dose range$;
+78          cards;
+83          ;
+84
+
+NOTE: The data set WORK.CLINICAL has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85         /*Using set statement*/
+86          data clinicaldata;
+87          set clinical;
+88          newdose=dose+0.5;
+89          run;
+
+NOTE: There were 4 observations read from the data set WORK.CLINICAL.
+NOTE: The data set WORK.CLINICALDATA has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+90          proc print data=clinicaldata;
+91          run;
+
+NOTE: There were 4 observations read from the data set WORK.CLINICALDATA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92         /*modify statement cannot save in new dataset,
+93          only in existing variables in existing dataset only
+94          */
+95          data clinical;
+96          modify clinical;
+97          dose=dose+1.0;
+98          run;
+NOTE: The data set WORK.CLINICAL has been updated. There were 4 observations rewritten, 0 observations added and 0 observations deleted.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99          proc print data=clinical;
+100         run;
+
+NOTE: There were 4 observations read from the data set WORK.CLINICAL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101
+102        data lab1;
+103         input pid dose range$;
+104         cards;
+109         ;
+110
+
+NOTE: The data set WORK.LAB1 has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111         data lab2;
+112         input pid ldose;
+113         cards;
+116         ;
+
+NOTE: The data set WORK.LAB2 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117         proc sort data=lab1;
+118         by pid;
+119         run;
+NOTE: There were 4 observations read from the data set WORK.LAB1.
+NOTE: The data set WORK.LAB1 has 4 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120         proc sort data=lab2;
+121         by pid;
+122         run;
+NOTE: There were 2 observations read from the data set WORK.LAB2.
+NOTE: The data set WORK.LAB2 has 2 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+123
+124         data lab1;
+125         modify lab1 lab2;
+126         by pid;
+127         dose=sum(dose,ldose);
+128         run;
+NOTE: There were 2 observations read from the data set WORK.LAB2.
+NOTE: The data set WORK.LAB1 has been updated. There were 2 observations rewritten, 0 observations added and 0 observations deleted.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+129         proc print data=lab1;
+130         run;
+
+NOTE: There were 4 observations read from the data set WORK.LAB1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+131
+132        /*Additional variables  */
+133
+134
+135        /* dataset*/
+136
+137        DATA dads;
+138          INPUT famid name $ inc ;
+139        CARDS;
+145        ;
+146        RUN;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.DADS has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+147        DATA faminc;
+148          INPut famid faminc96 faminc97 faminc98 ;
+149        CARDS;
+154        ;
+155        run;
+
+NOTE: The data set WORK.FAMINC has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+156
+157        proc sort data=dads out=dad;
+158        by famid;
+159        run;
+NOTE: There were 4 observations read from the data set WORK.DADS.
+NOTE: The data set WORK.DAD has 4 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+160
+161        proc sort data=faminc out=fam;
+162        by famid;
+163        run;
+NOTE: There were 4 observations read from the data set WORK.FAMINC.
+NOTE: The data set WORK.FAM has 4 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+164
+165        DATA dadfam ;
+166          MERGE dad fam;
+167          BY famid;
+168        RUN;
+
+NOTE: There were 4 observations read from the data set WORK.DAD.
+NOTE: There were 4 observations read from the data set WORK.FAM.
+NOTE: The data set WORK.DADFAM has 5 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+169        PROC PRINT DATA=dadfam;
+170        RUN;
+
+NOTE: There were 5 observations read from the data set WORK.DADFAM.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+171
+172        /*ONE to MANY Merge*/
+173
+174        DATA dady;
+175          INPUT famid name $ inc ;
+176        CARDS;
+181        ;
+182        RUN;
+
+NOTE: The data set WORK.DADY has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+183
+184        DATA kids;
+185          INPUT famid kidname $ birth age wt sex $ ;
+186        CARDS;
+197        ;
+198        RUN;
+
+NOTE: The data set WORK.KIDS has 10 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+199
+200
+201        proc sort data=dady out=dady1;
+202        by famid;
+203        run;
+NOTE: There were 4 observations read from the data set WORK.DADY.
+NOTE: The data set WORK.DADY1 has 4 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+204
+205        proc sort data=kids out=kids1;
+206        by famid;
+207        run;
+NOTE: There were 10 observations read from the data set WORK.KIDS.
+NOTE: The data set WORK.KIDS1 has 10 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+208        Proc print data=kids1;
+209        run;
+
+NOTE: There were 10 observations read from the data set WORK.KIDS1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+210
+211        data dadkid;
+212        merge dady1 kids1;
+213        by famid;
+214        run;
+
+NOTE: There were 4 observations read from the data set WORK.DADY1.
+NOTE: There were 10 observations read from the data set WORK.KIDS1.
+NOTE: The data set WORK.DADKID has 11 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+215        proc print data=dadkid;
+216        run;
+
+NOTE: There were 11 observations read from the data set WORK.DADKID.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+217
+218        /*Many to Many Merge*/
+219
+220        data ae;
+221        input ptnum $ 1-3 @5 date date9. event $ 15-35;
+222        format date date9.;
+223        cards;
+231        ;
+232        run;
+
+NOTE: The data set WORK.AE has 7 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+233
+234        data cm; ** Concomitant Medication Data;
+235        infile cards;
+236        input ptnum $ 1-3 @5 date date9. medication $ 15-35;
+237        format date date9.;
+238        cards;
+246        ;
+247        run;
+
+NOTE: The data set WORK.CM has 7 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+248        proc print data=ae;
+249        run;
+
+NOTE: There were 7 observations read from the data set WORK.AE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+250
+251        data all0;
+252        merge ae cm;
+253        by ptnum;
+254        run;
+NOTE: MERGE statement has more than one data set with repeats of BY values.
+
+NOTE: There were 7 observations read from the data set WORK.AE.
+NOTE: There were 7 observations read from the data set WORK.CM.
+NOTE: The data set WORK.ALL0 has 8 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+255        title1 "Merge using the MERGE statement ";
+256        proc print data=all0;
+257        run;
+
+NOTE: There were 8 observations read from the data set WORK.ALL0.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+258
+259        data a;
+260        input pid	age	gender$	dose$	vist;
+261        cards;
+270        ;
+271        run;
+
+NOTE: The data set WORK.A has 8 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+272
+273        data b;
+274        input pid	age	gender$	vist	sideeffect$	drug$ ;
+275        cards;
+283        ;
+284        run;
+
+NOTE: The data set WORK.B has 7 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+285
+286
+287        proc sort data =a;
+288        by pid vist ;
+289        run;
+NOTE: There were 8 observations read from the data set WORK.A.
+NOTE: The data set WORK.A has 8 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+290
+291        proc sort data =b;
+292        by pid vist;
+NOTE: There were 7 observations read from the data set WORK.B.
+NOTE: The data set WORK.B has 7 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

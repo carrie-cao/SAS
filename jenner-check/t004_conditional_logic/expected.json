@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-27T05:31:48.005959Z",
+  "_captured_run_id": "r_5e7bf5b12eb443a7a5b6fd98e228b3d2",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.MEDI has 5 observations and 4 variables.",
+    "NOTE: The data set WORK.MEDNEW has 1 observations and 4 variables.",
+    "NOTE: The data set WORK.MEDIDATA has 7 observations and 5 variables.",
+    "NOTE: The data set WORK.MEDI has 8 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

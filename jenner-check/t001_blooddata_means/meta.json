@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_blooddata_means",
+  "source_file": "blooddata.sas",
+  "source_blob_sha": "eab49a341868e3dfd56f6769b77014634a4ef608",
+  "source_commit": "7afcdbbcbfcdf10fc534c16bdc56e0cdd29c04d8",
+  "notes": "PROC MEANS walkthrough; blood.txt read inline (30 rows) instead of a Windows path; the BY-statement step (reads unsorted data) is left out"
+}
